@@ -1,0 +1,61 @@
+name: Update prices and deploy
+
+on:
+  schedule:
+    - cron: "17 20 * * *" # 20:17 UTC = 01:17 in Tashkent
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-prices
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python tests/test_scraper.py
+
+      # A failed fetch keeps the saved prices, and the site shows the error.
+      - name: Fetch prices
+        id: fetch
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python scraper.py
+      - name: Build Excel file
+        run: python scraper.py --build-only
+
+      - name: Save price history
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/prices.json
+          git diff --cached --quiet || git commit -m "Update prices"
+          git pull --rebase
+          git push
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
+      - name: Report failed fetch
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::At least one price was not fetched. See the Fetch prices step."
+          exit 1
