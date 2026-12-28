@@ -1,12 +1,41 @@
 {
   "history": [
-    {"date": "2026-12-28", "material": "aluminium", "fetched_at": "2026-12-28T18:20:24Z", "price": 2602.9, "change": -38.0, "change_percent": -1.44, "currency": "USD", "market_time": "2026-12-24T18:26:50.000Z"},
-    {"date": "2026-12-28", "material": "pvc", "fetched_at": "2026-12-28T18:20:24Z", "price": 4809.0, "change": 10.0, "change_percent": 0.21, "currency": "CNY", "market_time": "2025-03-07T05:00:00.000Z"}
+    {
+      "date": "2026-12-28",
+      "material": "aluminium",
+      "fetched_at": "2026-12-28T18:20:24Z",
+      "price": 2602.9,
+      "change": -38.0,
+      "change_percent": -1.44,
+      "currency": "USD",
+      "market_time": "2026-12-24T18:26:50.000Z"
+    },
+    {
+      "date": "2026-12-28",
+      "material": "pvc",
+      "fetched_at": "2026-12-28T18:20:24Z",
+      "price": 4809.0,
+      "change": 10.0,
+      "change_percent": 0.21,
+      "currency": "CNY",
+      "market_time": "2025-03-07T05:00:00.000Z"
+    }
   ],
   "materials": {
-    "aluminium": {"name": "Aluminium", "symbol": "MAL3", "url": "https://www.investing.com/commodities/aluminum"},
-    "pvc": {"name": "Polyvinyl Chloride Futures", "symbol": "DPVc1", "url": "https://www.investing.com/commodities/pvc-com-futures"}
+    "aluminium": {
+      "name": "Aluminium",
+      "symbol": "MAL3",
+      "url": "https://www.investing.com/commodities/aluminum"
+    },
+    "pvc": {
+      "name": "Polyvinyl Chloride Futures",
+      "symbol": "DPVc1",
+      "url": "https://www.investing.com/commodities/pvc-com-futures"
+    }
   },
-  "last_attempt": "2026-12-28T18:20:24Z",
-  "errors": {}
+  "last_attempt": "2026-12-28T18:27:55Z",
+  "errors": {
+    "aluminium": "expected MAL3, got heading '' (title: no title)",
+    "pvc": "expected DPVc1, got heading '' (title: no title)"
+  }
 }
