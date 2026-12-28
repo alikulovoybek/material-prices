@@ -96,6 +96,13 @@ def fetch_all():
                     )
                 except TimeoutException:
                     pass  # parse_page reports what the page showed instead
+                status = driver.execute_script(
+                    "return performance.getEntriesByType('navigation')[0]?.responseStatus"
+                )
+                if status and status >= 400:
+                    raise RuntimeError(f"Investing.com refused the request (HTTP {status}).")
+                if not driver.title:
+                    raise RuntimeError(f"Investing.com returned an empty page (HTTP {status}).")
                 quotes[key] = parse_page(driver.page_source, material["symbol"])
             except Exception as error:
                 errors[key] = (str(error).splitlines() or [repr(error)])[0][:300]
