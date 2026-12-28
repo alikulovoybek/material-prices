@@ -33,9 +33,9 @@
       "url": "https://www.investing.com/commodities/pvc-com-futures"
     }
   },
-  "last_attempt": "2026-12-28T18:27:55Z",
+  "last_attempt": "2026-12-28T18:31:18Z",
   "errors": {
-    "aluminium": "expected MAL3, got heading '' (title: no title)",
-    "pvc": "expected DPVc1, got heading '' (title: no title)"
+    "aluminium": "Investing.com refused the request (HTTP 403).",
+    "pvc": "Investing.com refused the request (HTTP 403)."
   }
 }
