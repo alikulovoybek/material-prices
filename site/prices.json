@@ -33,7 +33,7 @@
       "url": "https://www.investing.com/commodities/pvc-com-futures"
     }
   },
-  "last_attempt": "2026-12-29T02:58:24Z",
+  "last_attempt": "2026-12-30T01:21:25Z",
   "errors": {
     "aluminium": "Investing.com refused the request (HTTP 403).",
     "pvc": "Investing.com refused the request (HTTP 403)."
